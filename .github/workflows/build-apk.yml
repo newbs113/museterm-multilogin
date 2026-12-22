@@ -1,0 +1,50 @@
+name: Build & Test MuseTerm
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run server v3.0 integration tests
+        run: python3 server/test_server.py
+
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow
+        run: pip install pillow
+      - name: Run JVM unit tests
+        run: |
+          mkdir -p /tmp/mt_test
+          javac -encoding UTF-8 -cp "$ANDROID_HOME/platforms/android-34/android.jar" -d /tmp/mt_test \
+            src/com/museterm/multilogin/Models.java \
+            src/com/museterm/multilogin/PinLock.java \
+            src/com/museterm/multilogin/ChatMerge.java \
+            src/com/museterm/multilogin/TokenTextParser.java \
+            tests/CoreLogicTest.java
+          java -cp /tmp/mt_test CoreLogicTest
+      - name: Build & verify APK
+        run: bash build.sh
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MuseTerm-APK
+          path: MuseTerm-v1.0.0.apk

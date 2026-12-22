@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.museterm.multilogin"
+    android:versionCode="1"
+    android:versionName="1.0.0">
+
+    <uses-sdk
+        android:minSdkVersion="28"
+        android:targetSdkVersion="34" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
+    <application
+        android:name="com.museterm.multilogin.MuseTermApp"
+        android:label="MuseTerm"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@style/AppTheme"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false"
+        android:hardwareAccelerated="true"
+        android:supportsRtl="false">
+
+        <activity
+            android:name="com.museterm.multilogin.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="com.museterm.multilogin.LockActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <!-- 12 truly isolated WebView session processes (:slot_1 .. :slot_12) -->
+        <activity android:name="com.museterm.multilogin.SlotActivities$Slot1" android:process=":slot_1" android:exported="false" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.museterm.multilogin.SlotActivities$Slot2" android:process=":slot_2" android:exported="false" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.museterm.multilogin.SlotActivities$Slot3" android:process=":slot_3" android:exported="false" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.museterm.multilogin.SlotActivities$Slot4" android:process=":slot_4" android:exported="false" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.museterm.multilogin.SlotActivities$Slot5" android:process=":slot_5" android:exported="false" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.museterm.multilogin.SlotActivities$Slot6" android:process=":slot_6" android:exported="false" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.museterm.multilogin.SlotActivities$Slot7" android:process=":slot_7" android:exported="false" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.museterm.multilogin.SlotActivities$Slot8" android:process=":slot_8" android:exported="false" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.museterm.multilogin.SlotActivities$Slot9" android:process=":slot_9" android:exported="false" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.museterm.multilogin.SlotActivities$Slot10" android:process=":slot_10" android:exported="false" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.museterm.multilogin.SlotActivities$Slot11" android:process=":slot_11" android:exported="false" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.museterm.multilogin.SlotActivities$Slot12" android:process=":slot_12" android:exported="false" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize" android:windowSoftInputMode="adjustResize" />
+    </application>
+</manifest>

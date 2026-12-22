@@ -1,0 +1,3 @@
+# Required only when DATABASE_URL is set (Postgres mode, e.g. Render/Railway/Neon).
+# Without DATABASE_URL, server.py uses Python stdlib sqlite3 with zero extra deps.
+psycopg2-binary==2.9.10

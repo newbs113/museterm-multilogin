@@ -1,0 +1,24 @@
+# Blueprint Render untuk MuseTerm Multi-Client Sync Server v3.0
+services:
+  - type: web
+    name: museterm-sync
+    runtime: python
+    plan: free
+    rootDir: server
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /health
+    envVars:
+      - key: ALLOW_REGISTRATION
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: museterm-db
+          property: connectionString
+      # Opsional: isi ACCESS_TOKEN jika masih ingin kompatibilitas klien v2.0 lama
+      # - key: ACCESS_TOKEN
+      #   sync: false
+
+databases:
+  - name: museterm-db
+    plan: free

@@ -1,0 +1,9 @@
+build/
+*.apk
+*.idsig
+*.keystore
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+.env
